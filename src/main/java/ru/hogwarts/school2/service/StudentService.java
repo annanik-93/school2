@@ -1,12 +1,13 @@
 package ru.hogwarts.school2.service;
 
-import java.util.Collection;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import ru.hogwarts.school2.exception.StudentNotFoundException;
 import ru.hogwarts.school2.model.Faculty;
 import ru.hogwarts.school2.model.Student;
 import ru.hogwarts.school2.repository.StudentRepository;
+
+import java.util.Collection;
 
 @Service
 public class StudentService {
