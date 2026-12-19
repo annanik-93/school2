@@ -12,6 +12,7 @@ import ru.hogwarts.school2.service.AvatarService;
 
 import java.io.IOException;
 import java.io.OutputStream;
+import java.util.List;
 
 @RestController
 @RequestMapping("/student")
@@ -50,5 +51,10 @@ public class AvatarController {
         try (OutputStream os = response.getOutputStream()) {
             os.write(data);
         }
+    }
+    ///  требуемая сигнатура getAllAvatars(@RequestParam int page, @RequestParam int size)
+    @GetMapping("/avatar")
+    public List<Avatar> getAllAvatars(@RequestParam int page, @RequestParam int size) {
+        return avatarService.getAllAvatars(page, size);
     }
 }

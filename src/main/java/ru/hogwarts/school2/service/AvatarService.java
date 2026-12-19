@@ -2,6 +2,7 @@ package ru.hogwarts.school2.service;
 
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import ru.hogwarts.school2.exception.AvatarNotFoundException;
@@ -12,6 +13,7 @@ import ru.hogwarts.school2.repository.AvatarRepository;
 import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 import java.util.Objects;
 
 import static java.nio.file.StandardOpenOption.CREATE_NEW;
@@ -72,6 +74,12 @@ public class AvatarService {
              BufferedInputStream bis = new BufferedInputStream(is, BUFFER_SIZE)) {
             return bis.readAllBytes();
         }
+    }
+
+    /// нумерация страниц начинается с 0,вычитаем 1,если пользователь передаёт страницу 1, либо можно передавать page с нуля
+    public List<Avatar> getAllAvatars(int page, int size) {
+        PageRequest pageRequest = PageRequest.of(page - 1, size);
+        return avatarRepository.findAll(pageRequest).getContent();
     }
 
     private String getExtension(String fileName) {

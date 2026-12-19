@@ -7,6 +7,7 @@ import ru.hogwarts.school2.model.Student;
 import ru.hogwarts.school2.service.StudentService;
 
 import java.util.Collection;
+import java.util.List;
 
 @RestController
 @RequestMapping("/student")
@@ -57,5 +58,23 @@ public class StudentController {
     @GetMapping("/{id}/faculty")
     public Faculty getStudentFaculty(@PathVariable long id) {
         return studentService.getStudentFaculty(id);
+    }
+
+    /// количество всех студентов
+    @GetMapping("/count")
+    public long getTotalStudentsCount() {
+        return studentService.getTotalStudentsCount();
+    }
+
+    /// средний возраст студентов (0.0, если студентов нет)
+    @GetMapping("/average-age")
+    public double getAverageStudentsAge() {
+        return studentService.getAverageStudentsAge();
+    }
+
+    /// пять последних студентов по убыванию id
+    @GetMapping("/last-five")
+    public List<Student> getLastFiveStudents() {
+        return studentService.getLastFiveStudents();
     }
 }
